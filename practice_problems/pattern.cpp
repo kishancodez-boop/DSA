@@ -209,13 +209,103 @@ void print17(int n){
    }
     
 }
+void print18(int n){
+    for(int i=0;i<n;i++){
+        for(char ch='E'-i;ch<='E';ch++){
+            cout<<ch<<" ";
+            }cout<<endl;
+    }
+}
+void print19a(int n){
+    int space = 2*(n-1);
+    for(int i=1;i<=n;i++){
+        // numbers
+        for(int j=1;j<=i;j++){
+            cout<<"*";
+        }
+        // space
+        for(int j=1;j<=space;j++){
+            cout<<" ";
+        }
+        // numbers
+        for(int j=i;j>=1;j--){
+            cout<<"*";
+        }cout<<endl;
+        space -=2;
+    }
+}
+void print19b(int n){
+    int space =0;
+    for(int i=0;i<n;i++){
+        // numbers
+        for(int j=1;j<= n-i;j++){
+            cout<<"*";
+        }
+        // space
+        for(int j=0;j<space;j++){
+            cout<<" ";
+        }
+        // numbers
+        for(int j=1;j<=n-i;j++){
+            cout<<"*";
+        }cout<<endl;
+        space =space+2;
+    }
+}
+void print19(int n){
+    print19b( n);
+    print19a( n);
+}
+void print20(int n){
+    int space=2*n-2;
+    for(int i=1;i<=2*n;i++){
+        int stars=i;
+        if(i>n) stars=2*n-i;
+        // stars
+        for(int j=1;j<=stars;j++){
+            cout<<"*";
+        }
+        // space
+        for(int j=1;j<=space;j++){
+            cout<<" ";
+        }
+        // stars
+        for(int j=1;j<=stars;j++){
+            cout<<"*";
+        }
+        cout<<endl;
+        if(i<n) space-=2;
+        else space +=2;
+    }
+}
+void print21(int n){
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+           if(i==0 || j==0 || i==n-1 ||j==n-1){
+             cout<<"*";
+            }
+            else cout<<" ";
+        }cout<<endl;
+    }
+}
+void print22(int n){
+    for(int i=0;i<2*n-1;i++){
+        for(int j=0;j<2*n-1;j++){
+            int top=i;
+            int left=j;
+            int right=  (2*n-2)-j;
+            int down= (2*n-2)-j;
+            cout<<(n-min(min(top,down),min(left,right)))<<" ";
+        }cout<<endl;
+    }
+}
 int main(){
     int t;
      cin>>t;
      for(int i=0;i<t;i++){
         int n;
         cin>>n;
-        print17(n);
+        print22(n);
      }
      
 }
