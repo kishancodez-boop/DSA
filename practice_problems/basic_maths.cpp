@@ -130,23 +130,19 @@ void prime_store_a(int n) {
     }
 }
 int prime_store_b(int n) {
-    if (n <= 1) {
-        return false;
-    }
-    for (int i = 2; i * i <= n; i++) {
+    list<int> ls;
+    for (int i = 1; i*i<=n;i++) {
         if (n % i == 0) {
-            return false;
+            ls.emplace_back(i);       
+            if(n/i!=i){
+                ls.emplace_back(n/i);
+            }
         }
     }
-    return true;
-}
-void print_prime_store(int n){
-    for(int i=2;i<n;i++){
-        if(prime_store_b(i)){
-            cout<<i<<" ";
-        }
+    ls.sort();
+    for(auto it:ls){
+        cout<<it<<" ";
     }
-
 }
 void perfect(int n){
     int count=0;
@@ -167,10 +163,46 @@ void perfect(int n){
     
     
 }
+int GCD(int n , int m){
+    while(m>0){
+    int remainder = n%m;
+    n=m;
+    m=remainder;
+    }
+    return n;   
+}
+int devisor_list(int n){
+    list<int> ls;
+    for(int i=1;i*i<=n;i++){
+        if(n%i==0){
+            ls.emplace_back(i);
+            if(n/i!=i){
+                ls.emplace_back(n/i);
+            }
+        }
+    }
+    ls.sort();
+    for(auto it:ls){
+        cout<<it<<" ";
+    }
+}
+int LCM(int n , int m){
+    int N=n;
+    int M=m;
+    int lcm;
+    while(m>0){
+    int remainder = n%m;
+    n=m;
+    m=remainder;
+    }
+    lcm = (N*M)/ n;
+    cout<<lcm;
+}
 int main() {
     int n;
+    int m;
     cin >> n;
-    perfect(n);
+    cin >> m;
+    LCM(n,m);
 }
-
 
